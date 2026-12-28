@@ -1,0 +1,10 @@
+{
+  "name": "Noise & Impact Monitor",
+  "short_name": "Noise Monitor",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#101827",
+  "description": "On-device acoustic event logger"
+}

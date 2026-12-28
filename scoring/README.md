@@ -1,28 +1,32 @@
 # Scotchmans Creek Golf Scoring App
 
-A mobile-first web prototype at `/scoring/`, kept separate from the club's main booking/member pages.
+Mobile-first prototype at `/scoring/`, separate from the club's member booking pages.
 
-## Current prototype
-- Hole-by-hole score entry for 18 holes.
-- Stableford point calculation using editable player handicap.
-- Gross/net totals and local round history.
-- Satellite basemap with phone geolocation and user-selected target distance.
-- Local-device leaderboard view based on rounds saved in that browser.
-- GolfID field for a future authorised account-linking workflow.
+## Australian Rules of Handicapping alignment (January 2026)
 
-## Important setup required before club use
-1. Replace the sample par and stroke-index arrays in `index.html` with verified Scotchmans Creek hole data for each tee.
-2. Configure verified green front/centre/back and hazard coordinates. GPS target measurement currently works by selecting a target on the map; it does not yet know the course's greens or hazards.
-3. Add a secure backend (e.g. Supabase) for accounts, member permissions, competitions, score synchronisation and live leaderboards. Current round history is browser-local only.
-4. Confirm the club's competition committee approval and rules for electronic scorecards.
-5. Obtain written MiClub/MiScore integration permission and supported API documentation before importing MiStats or submitting competition scores. Do not collect Golf Australia or MiScore passwords.
-6. Implement Golf Australia GolfID linking only through an authorised OAuth/API flow if one is made available to the club. The current GolfID field is a local profile placeholder, not an authentication integration.
+- Calculates 18-hole Daily Handicap using the January 2026 Australian WHS reference formula:
+  `((GA Handicap × Slope Rating ÷ 113) + (Scratch Rating − Par)) × 0.93 × Consistency Factor`
+- Applies the published Consistency Factor selected by the player category (Men/Boys 0.9986; Women/Girls 1.0483) and rounds to the nearest whole number.
+- Applies the Daily Handicap to hole stroke indexes, including plus handicaps.
+- Individual Stableford, Par/Bogey, gross Stroke and Nett Stroke scoring displays.
+- Chapman/Pinehurst allowance reference: 60% low + 40% high Daily Handicap; team implementation is not enabled until both partner handicaps, tee details and the club's competition configuration are available.
 
-## Scoring scope
-Stableford is calculated locally using the entered playing handicap and sample stroke indexes. The UI includes format selection for Par, Stroke, Nett Stroke and Chapman Pairs, but those formats require their dedicated scoring workflows and verified handicap allowances before official use. Treat this as a demonstration, not an approved competition scoring product.
+## Still required before official club competition use
+
+1. Load verified Scotchmans Creek hole pars and stroke indexes for each approved tee set. The existing 18-hole arrays are illustrative placeholders, not actual course data.
+2. Obtain the official Slope Rating, Scratch Rating and Par for each tee/course combination from the club / Golf Australia course-rating records. Do not guess or reuse ratings between tees.
+3. Confirm the competition committee's format-specific conditions, handicap allowances, countback rules, and scoring procedures.
+4. Implement secure member authentication and a shared database for competition registration, live leaderboards, markers, score attestations and historical results.
+5. Obtain written permission and supported integration documentation from Golf Australia CONNECT and MiClub/MiScore before accessing Golf IDs, handicaps, submitting scores or importing statistics.
+6. Keep official GA handicap administration and score processing within Golf Australia CONNECT unless Golf Australia explicitly authorises this app/provider. The app does not calculate or issue a GA Handicap and does not submit scores to GA.
+7. Apply the Australian Rules of Golf requirements for digital scorecards, including player/marker verification and correction workflows.
+
+## Important limits
+
+This is an Australian-rules-aligned calculation prototype, not Golf Australia-certified or authorised software. GA Handicap is entered by the player only to calculate a Daily Handicap; it must not be treated as an independently verified live handicap record. The current app saves scores in browser local storage only. No shared live leaderboard, GolfID authentication, MiScore import, official score submission, or handicap record update is connected.
 
 ## Deployment
-The file is served by GitHub Pages at:
+
 `https://scotchmansbackup.github.io/Scotchmansbackup/scoring/`
 
-The main club site is not overwritten.
+The main club website has not been overwritten.

@@ -43,14 +43,16 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.query
 $('gross').oninput=calc;$('scoreMinus').onclick=()=>{$('gross').value=Math.max(1,(Number($('gross').value)||1)-1);calc()};$('scorePlus').onclick=()=>{$('gross').value=Math.min(20,(Number($('gross').value)||0)+1);calc()};$('teeSet').onchange=setTee;['handicap','slope','scratch','coursePar','factor'].forEach(id=>$(id).addEventListener('input',refreshHandicap));$('prev').onclick=()=>{if(hole>0){hole--;showHole()}};$('next').onclick=()=>{saveHole();if(hole<17){hole++;showHole()}};$('saveHole').onclick=saveHole;
 $('saveRound').onclick=()=>{saveHole();let holes=Object.keys(round).filter(k=>round[k]>0).length;if(!holes){alert('Enter at least one hole score.');return}let gross=Object.values(round).reduce((a,b)=>a+b,0),points=Object.entries(round).reduce((a,[k,v])=>a+Math.max(0,2+(pars[+k]-(v-shotsFor(sis[+k])))),0);let fmt=$('format').value;if(fmt==='chapman'){alert('Chapman Pairs requires both partner Daily Handicaps and the approved team scoring configuration. The Australian WHS reference recommends 60% low + 40% high for Pinehurst/Chapman.');return}if(dailyHandicap()===null){alert('Enter official tee ratings and player category before saving a handicapped round.');return}let score=fmt==='par'?Object.entries(round).reduce((a,[k,v])=>{let z=v-shotsFor(sis[+k]);return a+(z<pars[+k]?1:z===pars[+k]?0:-1)},0):fmt==='stroke'?gross:fmt==='nett'?Object.entries(round).reduce((a,[k,v])=>a+v-shotsFor(sis[+k]),0):points;let r={name:$('player').value||'Player',comp:$('comp').value||'Round',format:fmt,gross,score,points,date:new Date().toISOString(),holes,dailyHandicap:dailyHandicap(),tee:{slope:Number($('slope').value),scratch:Number($('scratch').value),par:Number($('coursePar').value)}};let d=rounds();d.push(r);localStorage.setItem('scgcRounds',JSON.stringify(d));alert('Round saved on this device.');showHistory();showLeaderboard()};
 
-let voiceRecognition=null,voiceEnabled=false,voiceRestartTimer=null;
+let voiceRecognition=null,voiceEnabled=false,voiceRestartTimer=null,wakeArmedUntil=0;
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 function voiceStatus(label,message){$('voiceStatus').textContent=label;$('voiceFeedback').textContent=message;$('voiceToggle').textContent=voiceEnabled?'Disable voice scoring':'Enable voice scoring';$('voiceToggle').classList.toggle('primary',voiceEnabled)}
 function spokenNumber(value){const words={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,zero:0};let t=String(value||'').toLowerCase().trim();if(words[t]!==undefined)return words[t];let n=Number(t);return Number.isFinite(n)?n:null}
 function processVoiceCommand(raw){
  let text=raw.toLowerCase().replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();
- if(!text.includes('okay scotchmans')&&!text.includes('ok scotchmans'))return;
- text=text.replace(/.*?(?:okay|ok) scotchmans\s*/,'').trim();
+ const hasWake=text.includes('okay scotchmans')||text.includes('ok scotchmans');
+ if(hasWake){text=text.replace(/.*?(?:okay|ok) scotchmans\s*/,'').trim();wakeArmedUntil=Date.now()+10000}
+ else if(Date.now()<wakeArmedUntil){wakeArmedUntil=0}
+ else return;
  const hm=text.match(/(?:scoring\s+)?hole\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)\b/);
  if(!hm){voiceStatus('LISTENING','Wake phrase heard. Say “scoring hole three, minus one” or “scoring hole three, score four”.');return}
  const holeNum=spokenNumber(hm[1]);if(holeNum===null||holeNum<1||holeNum>18){voiceStatus('LISTENING','Please specify a hole from 1 to 18.');return}

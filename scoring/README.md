@@ -6,10 +6,12 @@ Mobile-first prototype at `/scoring/`, separate from the club's member booking p
 - Club: Scotchmans Creek Golf Club.
 - Venue: Malvern Valley Public Golf Course, 1 Golfers Drive, Malvern East, Victoria.
 - Format: 18 holes.
-- Tee profile: Men's White tees.
-- Par: 67.
-- Provisional published tee ratings used by the prototype: Scratch 65, Slope 113. The Victorian Golf League lists these figures for a men's white-tee competition at Malvern Valley. They must be confirmed against the current Golf Australia CONNECT tee record / course operator before official competition scoring.
-- Hole pars and stroke indexes have been loaded from a published 18-hole white-tee scorecard; they must be checked against the current course scorecard before official use.
+- Tee profiles: Men's White tees and Men's Blue tees.
+- Par: 67 for both published scorecard sets.
+- White provisional figures: Scratch 65, Slope 113 (Victorian Golf League competition listing).
+- Blue provisional figures: Scratch 65.8, Slope 106 (GolfMarket listing; other public sources omit or conflict on blue ratings).
+- These are provisional reference values only. Confirm both sets against the current authorised Golf Australia CONNECT tee record / course operator before official competition scoring.
+- Hole pars and stroke indexes are loaded from published Malvern Valley scorecard data and applied to both tee selections; verify the current club scorecard, tee-specific pars and stroke indexes before official use.
 
 ## Australian Rules of Handicapping (January 2026)
 - Calculates 18-hole Daily Handicap using the Australian WHS reference formula:

@@ -48,16 +48,16 @@ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition
 function voiceStatus(label,message){$('voiceStatus').textContent=label;$('voiceFeedback').textContent=message;$('voiceToggle').textContent=voiceEnabled?'Disable voice scoring':'Enable voice scoring';$('voiceToggle').classList.toggle('primary',voiceEnabled)}
 function spokenNumber(value){const words={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,zero:0};let t=String(value||'').toLowerCase().trim();if(words[t]!==undefined)return words[t];let n=Number(t);return Number.isFinite(n)?n:null}
 function processVoiceCommand(raw){
- let text=raw.toLowerCase().replace(/[.,!?]/g,' ').replace(/\\s+/g,' ').trim();
+ let text=raw.toLowerCase().replace(/[.,!?]/g,' ').replace(/\s+/g,' ').trim();
  if(!text.includes('okay scotchmans')&&!text.includes('ok scotchmans'))return;
- text=text.replace(/.*?(?:okay|ok) scotchmans\\s*/,'').trim();
- const hm=text.match(/(?:scoring\\s+)?hole\\s+(\\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)\\b/);
+ text=text.replace(/.*?(?:okay|ok) scotchmans\s*/,'').trim();
+ const hm=text.match(/(?:scoring\s+)?hole\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen)\b/);
  if(!hm){voiceStatus('LISTENING','Wake phrase heard. Say “scoring hole three, minus one” or “scoring hole three, score four”.');return}
  const holeNum=spokenNumber(hm[1]);if(holeNum===null||holeNum<1||holeNum>18){voiceStatus('LISTENING','Please specify a hole from 1 to 18.');return}
  const rest=text.slice(hm.index+hm[0].length).trim();let gross=null;
- const rel=rest.match(/(?:minus|under par|one under|two under|three under|four under|plus|over par|one over|two over|three over|four over)\\s*(one|two|three|four|five|six|seven|eight|nine|\\d+)?/);
+ const rel=rest.match(/(?:minus|under par|one under|two under|three under|four under|plus|over par|one over|two over|three over|four over)\s*(one|two|three|four|five|six|seven|eight|nine|\d+)?/);
  if(rel){let phrase=rel[0],sign=/minus|under/.test(phrase)?-1:1;let amount=spokenNumber(rel[1]||'one');if(amount===null)amount=1;gross=pars[holeNum-1]+sign*amount}
- else{const scoreMatch=rest.match(/(?:score|gross|strokes?)\\s+(one|two|three|four|five|six|seven|eight|nine|ten|\\d+)/)||rest.match(/^(one|two|three|four|five|six|seven|eight|nine|ten|\\d+)\\s*(?:strokes?)?$/);if(scoreMatch)gross=spokenNumber(scoreMatch[1])}
+ else{const scoreMatch=rest.match(/(?:score|gross|strokes?)\s+(one|two|three|four|five|six|seven|eight|nine|ten|\d+)/)||rest.match(/^(one|two|three|four|five|six|seven|eight|nine|ten|\d+)\s*(?:strokes?)?$/);if(scoreMatch)gross=spokenNumber(scoreMatch[1])}
  if(gross===null||gross<1||gross>20){voiceStatus('LISTENING','Hole '+holeNum+' heard, but score was unclear. Say “minus one” for one under par, or “score four” for four gross.');return}
  hole=holeNum-1;round[hole]=gross;$('gross').value=gross;showHole();totals();
  voiceStatus('LISTENING','Recorded hole '+holeNum+': '+gross+' gross. Say “Okay Scotchmans” for the next score.');

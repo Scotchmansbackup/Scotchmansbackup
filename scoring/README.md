@@ -22,11 +22,19 @@ Mobile-first prototype at `/scoring/`, separate from the club's member booking p
 - Individual Stableford, Par/Bogey, gross Stroke and Nett Stroke scoring displays.
 - Chapman/Pinehurst allowance reference: 60% low + 40% high Daily Handicap; team implementation remains disabled until partner handicaps and competition settings are configured.
 
+## Shared group scoring
+- A player can create a shared room and invite up to three other players (four total) using a shareable URL or QR code.
+- Each player joins with a display name and GA Handicap, then enters their own hole-by-hole gross scores.
+- Scores are stored in Supabase and the group leaderboard refreshes every three seconds. Player sessions are retained in that browser so a refresh can reconnect.
+- The room link is a bearer invite: anyone with the link can attempt to join until the four-player limit is reached. Share it only with the intended group.
+- Room data is accessed through the scoring-room Edge Function; scoring tables have RLS enabled and direct client table access is revoked. A database trigger enforces the four-player maximum even when players join simultaneously.
+- This is a shared recreational scoring feature, not an official marker attestation or Golf Australia score submission workflow.
+
 ## Important limits before official club use
 1. Confirm the men's white tee Scratch Rating 65, Slope 113 and Par 67 against the current authorised Golf Australia CONNECT tee record. Public sources conflict, and the VGL fixture listing is a useful cross-check, not a substitute for the authorised current rating record.
 2. Confirm all 18 pars and Stroke Index values against the current course scorecard.
 3. Confirm competition-specific handicap allowances, local rules, countback and scoring procedures with the club committee.
-4. Implement secure member authentication, shared competition database, marker verification and score attestation.
+4. Implement secure member authentication, marker verification and score attestation for official competition use. Shared recreational group scoring is implemented separately.
 5. Obtain written permission and supported integration documentation from Golf Australia CONNECT and MiClub/MiScore before accessing Golf IDs, handicaps, submitting scores or importing statistics.
 6. This app does not calculate or issue a GA Handicap, update an official handicap record, or submit scores to Golf Australia.
 

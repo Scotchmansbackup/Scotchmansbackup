@@ -30,6 +30,14 @@ Mobile-first prototype at `/scoring/`, separate from the club's member booking p
 - Room data is accessed through the scoring-room Edge Function; scoring tables have RLS enabled and direct client table access is revoked. A database trigger enforces the four-player maximum even when players join simultaneously.
 - This is a shared recreational scoring feature, not an official marker attestation or Golf Australia score submission workflow.
 
+## Public group live video
+- Each active scoring group has a separate public watch link in the Shared group scoring panel.
+- Spectators can open the watch link without joining the scoring room or creating an app account. The link opens a group-specific Jitsi Meet room (`SCGC-Live-<room code>`).
+- Players and spectators use Jitsi's pre-join screen; audio and video start muted by default. A player can start the room, and spectators can join it from the public link.
+- Video is hosted by the third-party Jitsi Meet service, not Supabase. Availability, guest access and service policies are controlled by Jitsi and may change.
+- The watch URL is a bearer link: anyone who receives it may enter the room. Share it deliberately, and obtain consent before broadcasting people or filming bystanders. Stop/leave the meeting when finished.
+- This is a small-group video meeting, not a managed one-to-many broadcast CDN or an encrypted club-only stream.
+
 ## Important limits before official club use
 1. Confirm the men's white tee Scratch Rating 65, Slope 113 and Par 67 against the current authorised Golf Australia CONNECT tee record. Public sources conflict, and the VGL fixture listing is a useful cross-check, not a substitute for the authorised current rating record.
 2. Confirm all 18 pars and Stroke Index values against the current course scorecard.

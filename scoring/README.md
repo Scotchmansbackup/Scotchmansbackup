@@ -22,6 +22,13 @@ Mobile-first prototype at `/scoring/`, separate from the club's member booking p
 - Individual Stableford, Par/Bogey, gross Stroke and Nett Stroke scoring displays.
 - Chapman/Pinehurst allowance reference: 60% low + 40% high Daily Handicap; team implementation remains disabled until partner handicaps and competition settings are configured.
 
+## Courses and tee profiles
+- Course selector: Malvern Valley and Glen Waverley Golf Course.
+- Glen Waverley: 18-hole men’s blue tee card (Par 68) and women’s red tee card (Par 71), with hole pars and stroke indexes transcribed from the club-published scorecard image.
+- Glen Waverley rating references: men Scratch 67 / Slope 121; women Scratch 72 / Slope 118. Confirm these against the current authorised Golf Australia CONNECT record before official use.
+- The City of Monash reports that Glen Waverley moved to skill-based tee markers in 2025. The app retains familiar men’s/women’s tee labels for the published rated scorecards; check with the pro shop for the current physical tee-marker selection.
+- The interface now uses a light colour palette with larger mobile-friendly scoring controls.
+
 ## Shared group scoring
 - A player can create a shared room and invite up to three other players (four total) using a shareable URL or QR code.
 - Each player joins with a display name and GA Handicap, then enters their own hole-by-hole gross scores.

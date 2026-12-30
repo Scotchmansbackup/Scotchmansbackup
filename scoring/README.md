@@ -1,9 +1,9 @@
-# Scotchmans Creek Golf Scoring App
+# Scotchman’s Creek Golf Scoring App
 
 Mobile-first prototype at `/scoring/`, separate from the club's member booking pages.
 
 ## Course configuration
-- Club: Scotchmans Creek Golf Club.
+- Club: Scotchman’s Creek Golf Club.
 - Venue: Malvern Valley Public Golf Course, 1 Golfers Drive, Malvern East, Victoria.
 - Format: 18 holes.
 - Tee profiles: Men's White tees and Men's Blue tees.
